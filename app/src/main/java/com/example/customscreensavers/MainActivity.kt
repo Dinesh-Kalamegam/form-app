@@ -1,44 +1,41 @@
 package com.example.customscreensavers
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.customscreensavers.model.Exercise
@@ -46,6 +43,23 @@ import com.example.customscreensavers.model.ExerciseLibrary
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+
+const val PREFS_NAME = "custom_screensavers"
+const val SELECTED_EXERCISE_ID = "selected_exercise_id"
+
+fun readSelectedExercise(context: Context): Exercise {
+    val id = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .getString(SELECTED_EXERCISE_ID, null)
+    return ExerciseLibrary.exercises.firstOrNull { it.id == id }
+        ?: ExerciseLibrary.exercises.first()
+}
+
+fun saveSelectedExercise(context: Context, exercise: Exercise) {
+    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .putString(SELECTED_EXERCISE_ID, exercise.id)
+        .apply()
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,9 +69,9 @@ class MainActivity : ComponentActivity() {
             CustomScreensaversTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = Color.Black,
+                    color = Color(0xFF151515),
                 ) {
-                    ScreensaverScreen()
+                    SetupScreen()
                 }
             }
         }
@@ -80,55 +94,123 @@ fun CustomScreensaversTheme(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun ScreensaverScreen() {
-    var selectedExercise by remember { mutableStateOf(ExerciseLibrary.exercises.first()) }
-    var clockMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+private fun SetupScreen() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var selectedExercise by remember {
+        mutableStateOf(readSelectedExercise(context))
+    }
 
-    LaunchedEffect(Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 32.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            text = "CUSTOM SCREENSAVERS",
+            color = Color.White,
+            fontSize = 24.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Choose the exercise shown on your phone while charging.",
+            color = Color(0xFF777777),
+            fontSize = 15.sp,
+        )
+        Spacer(modifier = Modifier.height(28.dp))
+
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(ExerciseLibrary.exercises, key = { it.id }) { exercise ->
+                FilterChip(
+                    selected = selectedExercise.id == exercise.id,
+                    onClick = {
+                        selectedExercise = exercise
+                        saveSelectedExercise(context, exercise)
+                    },
+                    label = { Text(exercise.name) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        containerColor = Color(0xFF151515),
+                        labelColor = Color(0xFF777777),
+                        selectedContainerColor = Color.White,
+                        selectedLabelColor = Color.Black,
+                    ),
+                    border = null,
+                    shape = RoundedCornerShape(50),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+        Button(
+            onClick = {
+                context.startActivity(Intent(context, ScreensaverPreviewActivity::class.java))
+            },
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.White,
+                contentColor = Color.Black,
+            ),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Text("Preview screensaver", fontWeight = FontWeight.Bold)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        OutlinedButton(
+            onClick = {
+                val settingsIntent = Intent(Settings.ACTION_DREAM_SETTINGS)
+                if (settingsIntent.resolveActivity(context.packageManager) != null) {
+                    context.startActivity(settingsIntent)
+                } else {
+                    context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                }
+            },
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            colors = ButtonDefaults.outlinedButtonColors(
+                contentColor = Color.White,
+            ),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Text("Open Screensaver settings", fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+fun ScreensaverContent(exercise: Exercise, modifier: Modifier = Modifier) {
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val isLandscape = configuration.screenWidthDp > configuration.screenHeightDp
+    var clockMillis by remember { mutableStateOf(System.currentTimeMillis()) }
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) {
             kotlinx.coroutines.delay(1000)
             clockMillis = System.currentTimeMillis()
         }
     }
 
-    val configuration = LocalConfiguration.current
-    val isLandscape = configuration.screenWidthDp > configuration.screenHeightDp
-
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    androidx.compose.foundation.layout.Box(modifier = modifier.background(Color.Black)) {
         if (isLandscape) {
-            Row(modifier = Modifier.fillMaxSize()) {
-                CharacterCanvas(
-                    exercise = selectedExercise,
-                    modifier = Modifier.weight(1f).fillMaxSize(),
-                )
-                ClockPanel(
-                    clockMillis = clockMillis,
-                    modifier = Modifier.weight(1f).fillMaxSize(),
-                )
+            androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxSize()) {
+                CharacterCanvas(exercise, Modifier.weight(1f).fillMaxSize())
+                ClockPanel(clockMillis, Modifier.weight(1f).fillMaxSize())
             }
         } else {
-            Column(modifier = Modifier.fillMaxSize()) {
-                CharacterCanvas(
-                    exercise = selectedExercise,
-                    modifier = Modifier.weight(1.12f).fillMaxSize(),
-                )
-                ClockPanel(
-                    clockMillis = clockMillis,
-                    modifier = Modifier.weight(0.88f).fillMaxSize(),
-                )
+            androidx.compose.foundation.layout.Column(modifier = Modifier.fillMaxSize()) {
+                CharacterCanvas(exercise, Modifier.weight(1.12f).fillMaxSize())
+                ClockPanel(clockMillis, Modifier.weight(0.88f).fillMaxSize())
             }
         }
-
-        ExerciseSelector(
-            selected = selectedExercise,
-            onSelected = { selectedExercise = it },
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp),
-        )
     }
 }
 
 @Composable
-private fun ClockPanel(clockMillis: Long, modifier: Modifier = Modifier) {
+fun ClockPanel(clockMillis: Long, modifier: Modifier = Modifier) {
     val calendar = Calendar.getInstance()
     calendar.timeInMillis = clockMillis
     val timeFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
