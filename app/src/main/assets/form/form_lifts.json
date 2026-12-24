@@ -1,0 +1,286 @@
+{
+ "floorY": 0,
+ "plateRadius": 60,
+ "plateStroke": 6,
+ "plateOffsetX": -15,
+ "lifts": {
+  "squat": {
+   "view": "side",
+   "plates": 3,
+   "knee": -1,
+   "elbow": -1,
+   "keys": [
+    {
+     "hip": [
+      5,
+      -228
+     ],
+     "trunk": 5,
+     "hand": [
+      -7,
+      -348
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    },
+    {
+     "hip": [
+      -55,
+      -110
+     ],
+     "trunk": 40,
+     "hand": [
+      3,
+      -214
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    }
+   ],
+   "scale": 1.6,
+   "landscapeOrigin": [
+    472,
+    886
+   ],
+   "portraitOrigin": [
+    452,
+    846
+   ]
+  },
+  "bench_press": {
+   "view": "side",
+   "plates": 2,
+   "keys": [
+    {
+     "hip": [
+      116,
+      -137
+     ],
+     "trunk": -90,
+     "hand": [
+      8,
+      -298
+     ],
+     "ankle": [
+      215,
+      -10
+     ]
+    },
+    {
+     "hip": [
+      116,
+      -137
+     ],
+     "trunk": -90,
+     "hand": [
+      30,
+      -180
+     ],
+     "ankle": [
+      215,
+      -10
+     ]
+    }
+   ],
+   "knee": -1,
+   "elbow": 1,
+   "scale": 1.6,
+   "landscapeOrigin": [
+    472,
+    826
+   ],
+   "portraitOrigin": [
+    452,
+    786
+   ]
+  },
+  "deadlift": {
+   "view": "side",
+   "plates": 4,
+   "keys": [
+    {
+     "hip": [
+      -75,
+      -166
+     ],
+     "trunk": 60,
+     "hand": [
+      20,
+      -60
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    },
+    {
+     "hip": [
+      8,
+      -228
+     ],
+     "trunk": -2,
+     "hand": [
+      14,
+      -180
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    }
+   ],
+   "knee": -1,
+   "elbow": 1,
+   "scale": 1.6,
+   "landscapeOrigin": [
+    472,
+    885
+   ],
+   "portraitOrigin": [
+    452,
+    845
+   ]
+  },
+  "overhead_press": {
+   "view": "side",
+   "plates": 1,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -228
+     ],
+     "trunk": 0,
+     "hand": [
+      26,
+      -352
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    },
+    {
+     "hip": [
+      0,
+      -228
+     ],
+     "trunk": -7,
+     "hand": [
+      36,
+      -430
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    },
+    {
+     "hip": [
+      0,
+      -228
+     ],
+     "trunk": 1,
+     "hand": [
+      2,
+      -507
+     ],
+     "ankle": [
+      0,
+      -10
+     ]
+    }
+   ],
+   "knee": -1,
+   "elbow": -1,
+   "scale": 1.6,
+   "landscapeOrigin": [
+    472,
+    994
+   ],
+   "portraitOrigin": [
+    452,
+    954
+   ]
+  },
+  "dips": {
+   "view": "side",
+   "plates": 0,
+   "keys": [
+    {
+     "hip": [
+      -16,
+      -289
+     ],
+     "trunk": 8,
+     "hand": [
+      0,
+      -240
+     ],
+     "ankle": null
+    },
+    {
+     "hip": [
+      -20,
+      -190
+     ],
+     "trunk": 30,
+     "hand": [
+      0,
+      -240
+     ],
+     "ankle": null
+    }
+   ],
+   "elbow": 1,
+   "scale": 1.6,
+   "landscapeOrigin": [
+    605,
+    931
+   ],
+   "portraitOrigin": [
+    585,
+    891
+   ]
+  },
+  "pull_up": {
+   "view": "front",
+   "plates": 0,
+   "keys": [
+    {
+     "hand": [
+      80,
+      -140
+     ],
+     "neck": [
+      0,
+      0
+     ]
+    },
+    {
+     "hand": [
+      80,
+      -140
+     ],
+     "neck": [
+      0,
+      -138
+     ]
+    }
+   ],
+   "scale": 1.57,
+   "landscapeOrigin": [
+    560,
+    399
+   ],
+   "portraitOrigin": [
+    540,
+    359
+   ]
+  }
+ }
+}

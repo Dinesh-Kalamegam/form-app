@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.form.model.ExerciseLibrary
+import com.example.form.model.ExerciseGroup
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -18,7 +19,7 @@ class FormRigTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val rig = FormRig(context)
         for ((width, height) in listOf(1920 to 1080, 1080 to 1920)) {
-            for (exercise in ExerciseLibrary.exercises) {
+            for (exercise in ExerciseLibrary.exercises.filter { it.group == ExerciseGroup.RINGS }) {
                 for (second in 0..18) {
                     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
                     val canvas = Canvas(bitmap)

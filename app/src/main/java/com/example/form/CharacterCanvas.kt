@@ -23,6 +23,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.form.model.Exercise
+import com.example.form.model.ExerciseGroup
 import java.util.Calendar
 import kotlin.math.min
 import kotlinx.coroutines.delay
@@ -120,16 +121,17 @@ fun ScreensaverContent(exercise: Exercise, modifier: Modifier = Modifier) {
             val skinAnchor = if (exercise.id == "skin-the-cat") {
                 if (landscape) RigPoint(606f, 331f) else RigPoint(586f, 291f)
             } else null
-            val loopSeconds = when (exercise.id) {
-                "ring-support", "iron-cross" -> 7L
-                "l-sit" -> 6L
-                "skin-the-cat" -> 18L
-                else -> 8L
+            val seconds = (elapsedNanos % (exercise.loopSeconds * 1_000_000_000L)) / 1_000_000_000f
+            if (exercise.group == ExerciseGroup.STRENGTH) {
+                val lift = rig.lifts.definition(exercise.id)
+                rig.lifts.draw(canvas, exercise.id, seconds, exercise.loopSeconds.toFloat(), settings.animation,
+                    if (landscape) lift.landscapeOrigin else lift.portraitOrigin, lift.scale, fg, secondary)
+            } else {
+                rig.draw(
+                    canvas, exercise.id, seconds, settings.animation, figureCenter,
+                    if (skinAnchor != null) 1.28f else 1.6f, -top / scale - dy, fg, secondary, skinAnchor,
+                )
             }
-            rig.draw(
-                canvas, exercise.id, (elapsedNanos % (loopSeconds * 1_000_000_000L)) / 1_000_000_000f, settings.animation, figureCenter,
-                if (skinAnchor != null) 1.28f else 1.6f, -top / scale - dy, fg, secondary, skinAnchor,
-            )
 
             val centerX = if (landscape) 1360f else 540f
             val fontSize = if (landscape) 530f else 500f
@@ -178,9 +180,20 @@ fun CharacterCanvas(exercise: Exercise, modifier: Modifier = Modifier) {
     val rig = rememberFormRig()
     Canvas(modifier = modifier) {
         drawIntoCanvas {
-            val scale = min(size.width / 600f, size.height / 600f)
-            rig.draw(it.nativeCanvas, exercise.id, 0f, false, RigPoint(size.width / 2f, size.height / 2f),
-                scale, 0f, FOREGROUND, SECONDARY)
+            if (exercise.group == ExerciseGroup.STRENGTH) {
+                val scale = min(size.width / 1120f, size.height / 1080f)
+                val lift = rig.lifts.definition(exercise.id)
+                val origin = RigPoint(
+                    (size.width - 1120f * scale) / 2f + lift.landscapeOrigin.x * scale,
+                    (size.height - 1080f * scale) / 2f + lift.landscapeOrigin.y * scale,
+                )
+                rig.lifts.draw(it.nativeCanvas, exercise.id, 0f, exercise.loopSeconds.toFloat(),
+                    false, origin, lift.scale * scale, FOREGROUND, SECONDARY)
+            } else {
+                val scale = min(size.width / 600f, size.height / 600f)
+                rig.draw(it.nativeCanvas, exercise.id, 0f, false, RigPoint(size.width / 2f, size.height / 2f),
+                    scale, 0f, FOREGROUND, SECONDARY)
+            }
         }
     }
 }

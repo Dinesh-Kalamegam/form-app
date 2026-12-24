@@ -39,6 +39,7 @@ internal class FormRig(context: Context) {
         listOf("upperArm", "forearm", "thigh", "shin", "foot")
             .associateWith { segments.getJSONObject(it).getDouble("length").toFloat() }
     }
+    val lifts = LiftRig(context, paths, lengths)
     private fun org.json.JSONArray.point() = RigPoint(getDouble(0).toFloat(), getDouble(1).toFloat())
     private val front = rig.getJSONObject("front")
     private val side = rig.getJSONObject("side")

@@ -20,10 +20,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
@@ -60,6 +62,7 @@ import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.form.model.Exercise
+import com.example.form.model.ExerciseGroup
 import com.example.form.model.ExerciseLibrary
 
 const val PREFS_NAME = "form"
@@ -143,14 +146,20 @@ private fun HomeScreen(onSettings: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            items(ExerciseLibrary.exercises, key = { it.id }) { exercise ->
-                Column(Modifier.fillMaxWidth().clickable {
-                    saveSelectedExercise(context, exercise)
-                    context.startActivity(Intent(context, ScreensaverPreviewActivity::class.java))
-                }.padding(vertical = 12.dp)) {
-                    CharacterCanvas(exercise, Modifier.fillMaxWidth().height(180.dp))
-                    Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = FormForeground)
-                    Text(exercise.description, style = MaterialTheme.typography.bodyMedium, color = FormSecondary)
+            ExerciseGroup.entries.forEach { group ->
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Text(group.title, Modifier.padding(top = 20.dp),
+                        style = MaterialTheme.typography.titleLarge, color = FormForeground)
+                }
+                items(ExerciseLibrary.exercises.filter { it.group == group }, key = { it.id }) { exercise ->
+                    Column(Modifier.fillMaxWidth().clickable {
+                        saveSelectedExercise(context, exercise)
+                        context.startActivity(Intent(context, ScreensaverPreviewActivity::class.java))
+                    }.padding(vertical = 12.dp)) {
+                        CharacterCanvas(exercise, Modifier.fillMaxWidth().height(180.dp))
+                        Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = FormForeground)
+                        Text(exercise.description, style = MaterialTheme.typography.bodyMedium, color = FormSecondary)
+                    }
                 }
             }
         }
@@ -195,8 +204,9 @@ private fun SettingsScreen(onBack: () -> Unit) {
         onDismissRequest = { dialog = null },
         title = { Text(dialog.orEmpty()) },
         text = {
-            Column {
-                options.forEach { option ->
+            Column(Modifier.heightIn(max = 400.dp).verticalScroll(rememberScrollState())) {
+                @Composable
+                fun Option(option: String) {
                     Text(option, Modifier.fillMaxWidth().clickable {
                         when (dialog) {
                             "Exercise" -> {
@@ -209,6 +219,15 @@ private fun SettingsScreen(onBack: () -> Unit) {
                         }
                         dialog = null
                     }.padding(vertical = 12.dp))
+                }
+                if (dialog == "Exercise") {
+                    ExerciseGroup.entries.forEach { group ->
+                        Text(group.title, Modifier.padding(top = 12.dp), color = FormSecondary,
+                            style = MaterialTheme.typography.titleMedium)
+                        ExerciseLibrary.exercises.filter { it.group == group }.forEach { Option(it.name) }
+                    }
+                } else {
+                    options.forEach { Option(it) }
                 }
             }
         },

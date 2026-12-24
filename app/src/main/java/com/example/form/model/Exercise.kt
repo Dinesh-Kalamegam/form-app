@@ -23,12 +23,19 @@ enum class Equipment {
     RINGS,
 }
 
+enum class ExerciseGroup(val title: String) {
+    RINGS("Rings"),
+    STRENGTH("Strength"),
+}
+
 data class Exercise(
     val id: String,
     val name: String,
     val description: String,
-    val pose: CharacterPose,
+    val pose: CharacterPose? = null,
     val equipment: Equipment = Equipment.RINGS,
+    val group: ExerciseGroup = ExerciseGroup.RINGS,
+    val loopSeconds: Int = 8,
 )
 
 object ExerciseLibrary {
@@ -37,6 +44,7 @@ object ExerciseLibrary {
             id = "ring-support",
             name = "Ring Support",
             description = "Held tall",
+            loopSeconds = 7,
             pose = CharacterPose(
                 Point(500f, 275f),
                 Point(430f, 390f), Point(570f, 390f),
@@ -51,6 +59,7 @@ object ExerciseLibrary {
             id = "l-sit",
             name = "L-Sit",
             description = "Legs level",
+            loopSeconds = 6,
             pose = CharacterPose(
                 Point(500f, 290f),
                 Point(430f, 405f), Point(570f, 405f),
@@ -79,6 +88,7 @@ object ExerciseLibrary {
             id = "iron-cross",
             name = "Iron Cross",
             description = "Arms wide",
+            loopSeconds = 7,
             pose = CharacterPose(
                 Point(500f, 330f),
                 Point(450f, 445f), Point(550f, 445f),
@@ -93,6 +103,7 @@ object ExerciseLibrary {
             id = "skin-the-cat",
             name = "Skin the Cat",
             description = "A slow turn",
+            loopSeconds = 18,
             pose = CharacterPose(
                 Point(500f, 650f),
                 Point(430f, 520f), Point(570f, 520f),
@@ -117,5 +128,11 @@ object ExerciseLibrary {
                 Point(455f, 790f), Point(545f, 790f),
             ),
         ),
+        Exercise("squat", "Squat", "Controlled depth", group = ExerciseGroup.STRENGTH, loopSeconds = 6, equipment = Equipment.NONE),
+        Exercise("bench-press", "Bench Press", "Steady press", group = ExerciseGroup.STRENGTH, loopSeconds = 5, equipment = Equipment.NONE),
+        Exercise("deadlift", "Deadlift", "Ground to standing", group = ExerciseGroup.STRENGTH, loopSeconds = 6, equipment = Equipment.NONE),
+        Exercise("overhead-press", "Overhead Press", "Press overhead", group = ExerciseGroup.STRENGTH, loopSeconds = 6, equipment = Equipment.NONE),
+        Exercise("dips", "Dips", "Controlled descent", group = ExerciseGroup.STRENGTH, loopSeconds = 5, equipment = Equipment.NONE),
+        Exercise("pull-up", "Pull-up", "Pull and lower", group = ExerciseGroup.STRENGTH, loopSeconds = 6, equipment = Equipment.NONE),
     )
 }
