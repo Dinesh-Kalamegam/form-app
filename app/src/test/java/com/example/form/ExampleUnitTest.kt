@@ -1,4 +1,4 @@
-package com.example.customscreensavers
+package com.example.form
 
 import org.junit.Test
 

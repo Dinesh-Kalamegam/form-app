@@ -1,4 +1,4 @@
-package com.example.customscreensavers.model
+package com.example.form.model
 
 data class Point(val x: Float, val y: Float)
 
@@ -36,7 +36,7 @@ object ExerciseLibrary {
         Exercise(
             id = "ring-support",
             name = "Ring Support",
-            description = "Support hold",
+            description = "Held tall",
             pose = CharacterPose(
                 Point(500f, 275f),
                 Point(430f, 390f), Point(570f, 390f),
@@ -50,7 +50,7 @@ object ExerciseLibrary {
         Exercise(
             id = "l-sit",
             name = "L-Sit",
-            description = "Straight legs",
+            description = "Legs level",
             pose = CharacterPose(
                 Point(500f, 290f),
                 Point(430f, 405f), Point(570f, 405f),
@@ -64,7 +64,7 @@ object ExerciseLibrary {
         Exercise(
             id = "front-lever",
             name = "Front Lever",
-            description = "Horizontal hold",
+            description = "Flat and still",
             pose = CharacterPose(
                 Point(790f, 500f),
                 Point(650f, 500f), Point(650f, 500f),
@@ -78,7 +78,7 @@ object ExerciseLibrary {
         Exercise(
             id = "iron-cross",
             name = "Iron Cross",
-            description = "Open cross",
+            description = "Arms wide",
             pose = CharacterPose(
                 Point(500f, 330f),
                 Point(450f, 445f), Point(550f, 445f),
@@ -92,7 +92,7 @@ object ExerciseLibrary {
         Exercise(
             id = "skin-the-cat",
             name = "Skin the Cat",
-            description = "Controlled inversion",
+            description = "A slow turn",
             pose = CharacterPose(
                 Point(500f, 650f),
                 Point(430f, 520f), Point(570f, 520f),
@@ -106,7 +106,7 @@ object ExerciseLibrary {
         Exercise(
             id = "tuck-hang",
             name = "Tuck Hang",
-            description = "Neutral hang",
+            description = "Knees drawn up",
             pose = CharacterPose(
                 Point(500f, 360f),
                 Point(430f, 470f), Point(570f, 470f),

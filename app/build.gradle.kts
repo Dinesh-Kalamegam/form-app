@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.customscreensavers"
+    namespace = "com.example.form"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.customscreensavers"
+        applicationId = "com.example.form"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.runtime)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.savedstate)
     testImplementation(libs.junit)

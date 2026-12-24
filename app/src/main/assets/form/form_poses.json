@@ -1,0 +1,70 @@
+{
+ "convention": "degrees, 0 = limb points down, positive = clockwise. side view faces right. trunk rotates about the shoulder (0,18). Limb angles are absolute, not relative to the parent.",
+ "ringCentre": "24 units above the hand",
+ "poses": {
+  "ring_support": {
+   "view": "front",
+   "arm": 7
+  },
+  "l_sit": {
+   "view": "side",
+   "trunk": -3,
+   "arm": 3,
+   "thigh": -90,
+   "shin": -90,
+   "foot": -90
+  },
+  "front_lever": {
+   "view": "side",
+   "trunk": -90,
+   "arm": -155,
+   "thigh": -90,
+   "shin": -90,
+   "foot": -90
+  },
+  "iron_cross": {
+   "view": "front",
+   "arm": 90
+  },
+  "skin_the_cat_1_hang": {
+   "view": "side",
+   "trunk": 0,
+   "arm": 180,
+   "thigh": 0,
+   "shin": 0,
+   "foot": -20
+  },
+  "skin_the_cat_2_tuck": {
+   "view": "side",
+   "trunk": -90,
+   "arm": 178,
+   "thigh": -228,
+   "shin": -60,
+   "foot": -75
+  },
+  "skin_the_cat_3_inverted": {
+   "view": "side",
+   "trunk": -176,
+   "arm": 178,
+   "thigh": -180,
+   "shin": -180,
+   "foot": -180
+  },
+  "skin_the_cat_4_german_hang": {
+   "view": "side",
+   "trunk": -322,
+   "arm": 166,
+   "thigh": -348,
+   "shin": -352,
+   "foot": -352
+  },
+  "tuck_hang": {
+   "view": "side",
+   "trunk": -10,
+   "arm": 172,
+   "thigh": -142,
+   "shin": -12,
+   "foot": -35
+  }
+ }
+}

@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Custom Screensavers"
+rootProject.name = "FORM"
 include(":app")

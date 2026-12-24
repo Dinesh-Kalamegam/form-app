@@ -1,0 +1,84 @@
+{
+ "units": "design units; angles in degrees, 0 = down, clockwise positive",
+ "segments": {
+  "upperArm": {
+   "length": 82,
+   "startRadius": 14,
+   "endRadius": 10
+  },
+  "forearm": {
+   "length": 74,
+   "startRadius": 10,
+   "endRadius": 7
+  },
+  "thigh": {
+   "length": 112,
+   "startRadius": 16,
+   "endRadius": 11
+  },
+  "shin": {
+   "length": 108,
+   "startRadius": 11,
+   "endRadius": 7
+  },
+  "foot": {
+   "length": 32,
+   "startRadius": 7,
+   "endRadius": 4
+  }
+ },
+ "jointGap": 2.5,
+ "front": {
+  "headCentre": [
+   0,
+   -42
+  ],
+  "shoulders": [
+   [
+    -46,
+    14
+   ],
+   [
+    46,
+    14
+   ]
+  ],
+  "hips": [
+   [
+    -17,
+    138
+   ],
+   [
+    17,
+    138
+   ]
+  ]
+ },
+ "side": {
+  "headCentre": [
+   3,
+   -42
+  ],
+  "shoulder": [
+   0,
+   18
+  ],
+  "hip": [
+   0,
+   134
+  ]
+ },
+ "paths": {
+  "upperArm": "M13.96,17.56L9.97,70.25A10,10 0 0 1 -9.97,70.25L-13.96,17.56A14,14 0 1 1 13.96,17.56Z",
+  "forearm": "M9.98,13.08L6.99,64.90A7,7 0 0 1 -6.99,64.90L-9.98,13.08A10,10 0 1 1 9.98,13.08Z",
+  "thigh": "M15.97,19.50L10.98,99.19A11,11 0 0 1 -10.98,99.19L-15.97,19.50A16,16 0 1 1 15.97,19.50Z",
+  "shin": "M10.99,14.02L6.99,98.83A7,7 0 0 1 -6.99,98.83L-10.99,14.02A11,11 0 1 1 10.99,14.02Z",
+  "foot": "M6.90,9.67L3.94,27.17A4,4 0 0 1 -3.94,27.17L-6.90,9.67A7,7 0 1 1 6.90,9.67Z",
+  "handRadius": 11,
+  "headRadius": 30,
+  "torsoFront": "M-30,0H30Q40,0 38,14L30,98Q28,106 20,106H-20Q-28,106 -30,98L-38,14Q-40,0 -30,0Z",
+  "pelvisFront": "M-22,111H22Q31,111 32,120L33,132Q32,146 18,146H-18Q-32,146 -33,132L-32,120Q-31,111 -22,111Z",
+  "torsoSide": "M-14,0H10Q28,4 27,30L18,98Q17,106 9,106H-10Q-17,106 -17,98L-24,24Q-26,0 -14,0Z",
+  "pelvisSide": "M-11,111H11Q21,111 21,126Q20,146 4,146H-6Q-22,146 -21,126Q-20,111 -11,111Z"
+ }
+}
