@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +54,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -79,6 +81,21 @@ fun readSelectedExercise(context: Context): Exercise {
 
 fun saveSelectedExercise(context: Context, exercise: Exercise) {
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putString(SELECTED_EXERCISE_ID, exercise.id).apply()
+}
+
+@Composable
+private fun rememberSelectedExercise(): Exercise {
+    val context = LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE) }
+    var selected by remember(prefs) { mutableStateOf(readSelectedExercise(context)) }
+    DisposableEffect(prefs) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == SELECTED_EXERCISE_ID) selected = readSelectedExercise(context)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return selected
 }
 
 @OptIn(ExperimentalTextApi::class)
@@ -130,6 +147,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun HomeScreen(onSettings: () -> Unit) {
     val context = LocalContext.current
+    val selectedExercise = rememberSelectedExercise()
     Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding().padding(horizontal = 24.dp)) {
         Row(
             Modifier.fillMaxWidth().padding(vertical = 24.dp),
@@ -152,13 +170,15 @@ private fun HomeScreen(onSettings: () -> Unit) {
                         style = MaterialTheme.typography.titleLarge, color = FormForeground)
                 }
                 items(ExerciseLibrary.exercises.filter { it.group == group }, key = { it.id }) { exercise ->
+                    val isSelected = exercise.id == selectedExercise.id
                     Column(Modifier.fillMaxWidth().clickable {
                         saveSelectedExercise(context, exercise)
                         context.startActivity(Intent(context, ScreensaverPreviewActivity::class.java))
-                    }.padding(vertical = 12.dp)) {
+                    }.semantics { selected = isSelected }.padding(vertical = 12.dp)) {
                         CharacterCanvas(exercise, Modifier.fillMaxWidth().height(180.dp))
                         Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = FormForeground)
                         Text(exercise.description, style = MaterialTheme.typography.bodyMedium, color = FormSecondary)
+                        if (isSelected) Text("Selected", style = MaterialTheme.typography.bodyMedium, color = FormForeground)
                     }
                 }
             }
@@ -188,6 +208,7 @@ private fun SettingsScreen(onBack: () -> Unit) {
         }
         HorizontalDivider(color = FormDivider)
         SettingRow("Exercise", selected.name) { dialog = "Exercise" }
+        ToggleRow("Shuffle every 10 minutes", settings.shuffle) { update(settings.copy(shuffle = it)) }
         ToggleRow("Show date", settings.showDate) { update(settings.copy(showDate = it)) }
         SettingRow("Orientation", settings.orientation.label) { dialog = "Orientation" }
         SettingRow("Animation", if (settings.animation) "Subtle" else "Off") { dialog = "Animation" }
@@ -207,7 +228,8 @@ private fun SettingsScreen(onBack: () -> Unit) {
             Column(Modifier.heightIn(max = 400.dp).verticalScroll(rememberScrollState())) {
                 @Composable
                 fun Option(option: String) {
-                    Text(option, Modifier.fillMaxWidth().clickable {
+                    val isSelected = dialog == "Exercise" && selected.name == option
+                    Row(Modifier.fillMaxWidth().clickable {
                         when (dialog) {
                             "Exercise" -> {
                                 selected = ExerciseLibrary.exercises.first { it.name == option }
@@ -218,7 +240,11 @@ private fun SettingsScreen(onBack: () -> Unit) {
                             "Brightness" -> update(settings.copy(bright = option == "Bright"))
                         }
                         dialog = null
-                    }.padding(vertical = 12.dp))
+                    }.semantics { if (dialog == "Exercise") this.selected = isSelected }
+                        .padding(vertical = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(option)
+                        if (isSelected) Text("Selected", color = FormSecondary)
+                    }
                 }
                 if (dialog == "Exercise") {
                     ExerciseGroup.entries.forEach { group ->
