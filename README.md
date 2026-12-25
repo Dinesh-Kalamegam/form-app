@@ -4,7 +4,7 @@
 
 <h1 align="center">FORM</h1>
 
-[!NOTE]
+> [!NOTE]
 > This is just a fun side project I built for myself. It worked on my phone, but I can't guarantee it'll work on yours.
 > I have no intention of formally supporting or maintaining this as a project or app.
 
