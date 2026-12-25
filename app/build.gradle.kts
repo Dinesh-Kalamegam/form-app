@@ -14,7 +14,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -33,6 +33,19 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val suffix = when {
+            variant.buildType != "release" -> "-${variant.name}"
+            providers.gradleProperty("android.injected.signing.store.file").isPresent -> ""
+            else -> "-unsigned"
+        }
+        variant.outputs.forEach { output ->
+            output.outputFileName.set(output.versionName.map { "form-$it$suffix.apk" })
+        }
     }
 }
 
